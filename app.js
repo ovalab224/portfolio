@@ -198,38 +198,13 @@
 
     if (REDUCED()) return;
     const eyes = document.getElementById("orb-eyes");
-    const head = document.getElementById("portrait-head");
-    const hState = { tx: 0, ty: 0, cx: 0, cy: 0, raf: 0 };
-
-    function animateHead() {
-      hState.cx += (hState.tx - hState.cx) * 0.14;
-      hState.cy += (hState.ty - hState.cy) * 0.14;
-      if (head) {
-        const rotZ = hState.cx * 5.2;
-        const rotY = hState.cx * 11;
-        const rotX = -hState.cy * 6;
-        const tx = hState.cx * 3.5;
-        const ty = hState.cy * 2.5;
-        head.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      }
-      if (Math.abs(hState.tx - hState.cx) > 0.002 || Math.abs(hState.ty - hState.cy) > 0.002) {
-        hState.raf = requestAnimationFrame(animateHead);
-      } else {
-        hState.raf = 0;
-      }
-    }
-
     window.addEventListener(
       "pointermove",
       (e) => {
+        if (!eyes) return;
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        if (eyes) {
-          eyes.setAttribute("transform", `translate(${(nx * 4.5).toFixed(1)}, ${(ny * 3.5).toFixed(1)})`);
-        }
-        hState.tx = Math.max(-1, Math.min(1, nx));
-        hState.ty = Math.max(-1, Math.min(1, ny));
-        if (!hState.raf) hState.raf = requestAnimationFrame(animateHead);
+        eyes.setAttribute("transform", `translate(${(nx * 4.8).toFixed(1)}, ${(ny * 3.8).toFixed(1)})`);
       },
       { passive: true }
     );
@@ -523,57 +498,66 @@
     syncPlay();
   }
 
-  /* ── 6. Precision Rotary Tick Dial (Lab & Tooling) ── */
+  /* ── 6. Scroll-Rotating Circular Wheel (Lab & Tooling) ── */
+  const dialState = { pos: 0, cards: [], ticks: [], total: 0, counter: null };
+
+  function updateDialWheel(pos) {
+    const { total, cards, ticks, counter } = dialState;
+    if (!total) return;
+    const clamped = Math.max(0, Math.min(total - 1, pos));
+    dialState.pos = clamped;
+    const activeIdx = Math.round(clamped);
+    const stepDeg = window.innerWidth <= 768 ? 24 : 31;
+
+    cards.forEach((card, i) => {
+      const diff = i - clamped;
+      const angle = diff * stepDeg;
+      const absDiff = Math.abs(diff);
+      const visible = absDiff <= 2.35;
+      card.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${(1 - Math.min(absDiff, 2) * 0.045).toFixed(3)})`;
+      card.style.opacity = visible ? String(Math.max(0.18, 1 - absDiff * 0.38)) : "0";
+      card.style.pointerEvents = visible ? "auto" : "none";
+      card.style.zIndex = String(Math.round(30 - absDiff * 10));
+      card.classList.toggle("is-active", i === activeIdx);
+      card.setAttribute("aria-hidden", absDiff > 1.5 ? "true" : "false");
+    });
+
+    ticks.forEach((t, ti) => {
+      const dist = Math.abs(ti - clamped);
+      t.setAttribute("stroke", dist < 0.5 ? "var(--ink)" : "var(--faint)");
+      t.setAttribute("stroke-width", dist < 0.5 ? "6" : dist < 1.5 ? "3.5" : "2.5");
+    });
+    if (counter) {
+      counter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+  }
+
+  function scrollToDialIndex(targetIdx) {
+    const sec = document.getElementById("dial");
+    const clamped = Math.max(0, Math.min(dialState.total - 1, targetIdx));
+    if (!sec || dialState.total <= 1) { updateDialWheel(clamped); return; }
+    const span = Math.max(1, sec.offsetHeight - window.innerHeight);
+    const top = sec.offsetTop + (clamped / (dialState.total - 1)) * span;
+    window.scrollTo({ top, behavior: REDUCED() ? "auto" : "smooth" });
+    updateDialWheel(clamped);
+  }
+
   function initDial() {
+    const wheel = document.getElementById("dial-wheel");
     const svg = document.getElementById("dial-arc");
-    const activeCard = document.getElementById("dial-active-card");
-    const prevCard = document.getElementById("dial-prev-card");
-    const nextCard = document.getElementById("dial-next-card");
     const counter = document.getElementById("dial-counter");
     const gridToggle = document.getElementById("dial-grid-toggle");
+    const allSection = document.getElementById("dial-all-section");
     const allGrid = document.getElementById("lab-all-grid");
-    if (!svg || !activeCard) return;
+    if (!wheel || !svg) return;
 
     const total = DATA.lab.length;
-    let idx = 0;
-    const ticks = [];
-    const ns = "http://www.w3.org/2000/svg";
-    const cx = 450, cy = 420, rOuter = 360;
+    dialState.total = total;
+    dialState.counter = counter;
 
-    for (let i = 0; i < total; i++) {
-      const frac = total === 1 ? 0.5 : i / (total - 1);
-      const deg = -58 + frac * 116;
-      const rad = ((deg - 90) * Math.PI) / 180;
-      const x1 = cx + Math.cos(rad) * (rOuter - 28);
-      const y1 = cy + Math.sin(rad) * (rOuter - 28);
-      const x2 = cx + Math.cos(rad) * rOuter;
-      const y2 = cy + Math.sin(rad) * rOuter;
-      const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", x1.toFixed(1));
-      line.setAttribute("y1", y1.toFixed(1));
-      line.setAttribute("x2", x2.toFixed(1));
-      line.setAttribute("y2", y2.toFixed(1));
-      line.setAttribute("class", "dial-tick");
-      line.setAttribute("stroke-linecap", "round");
-      line.setAttribute("role", "button");
-      line.setAttribute("tabindex", "0");
-      line.setAttribute("aria-label", `Select ${DATA.lab[i].name}`);
-      line.addEventListener("click", () => render(i));
-      line.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); render(i); }
-      });
-      ticks.push(line);
-      svg.appendChild(line);
-    }
-
-    function fillFlank(node, item) {
-      if (!node) return;
-      node.replaceChildren(statusChip(item.status, item.tone), el("h4", "", item.name), el("p", "font-mono muted", item.tech));
-    }
-
-    function render(next) {
-      idx = (next + total) % total;
-      const item = DATA.lab[idx];
+    const cFrag = document.createDocumentFragment();
+    dialState.cards = DATA.lab.map((item, i) => {
+      const card = el("article", "dial-wheel-card");
       const top = el("div");
       top.appendChild(statusChip(item.status, item.tone));
       top.appendChild(el("h3", "", item.name));
@@ -584,22 +568,44 @@
         const a = extLink("GitHub ↗", item.url, "btn-ink");
         if (a) bot.appendChild(a);
       }
-      activeCard.replaceChildren(top, bot);
-      fillFlank(prevCard, DATA.lab[(idx - 1 + total) % total]);
-      fillFlank(nextCard, DATA.lab[(idx + 1) % total]);
-      counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-
-      ticks.forEach((t, ti) => {
-        const dist = Math.abs(ti - idx);
-        t.setAttribute("stroke", ti === idx ? "var(--ink)" : "var(--faint)");
-        t.setAttribute("stroke-width", ti === idx ? "6" : dist === 1 ? "3.5" : "2.5");
+      card.append(top, bot);
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        if (Math.round(dialState.pos) !== i) scrollToDialIndex(i);
       });
+      cFrag.appendChild(card);
+      return card;
+    });
+    wheel.replaceChildren(cFrag);
+
+    const ns = "http://www.w3.org/2000/svg";
+    const cx = 450, cy = 400, rOuter = 360;
+    dialState.ticks = [];
+    for (let i = 0; i < total; i++) {
+      const frac = total === 1 ? 0.5 : i / (total - 1);
+      const deg = -54 + frac * 108;
+      const rad = ((deg - 90) * Math.PI) / 180;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", (cx + Math.cos(rad) * (rOuter - 26)).toFixed(1));
+      line.setAttribute("y1", (cy + Math.sin(rad) * (rOuter - 26)).toFixed(1));
+      line.setAttribute("x2", (cx + Math.cos(rad) * rOuter).toFixed(1));
+      line.setAttribute("y2", (cy + Math.sin(rad) * rOuter).toFixed(1));
+      line.setAttribute("class", "dial-tick");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("role", "button");
+      line.setAttribute("tabindex", "0");
+      line.setAttribute("aria-label", `Rotate to ${DATA.lab[i].name}`);
+      line.addEventListener("click", () => scrollToDialIndex(i));
+      line.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scrollToDialIndex(i); }
+      });
+      dialState.ticks.push(line);
+      svg.appendChild(line);
     }
 
-    document.getElementById("dial-prev")?.addEventListener("click", () => render(idx - 1));
-    document.getElementById("dial-next")?.addEventListener("click", () => render(idx + 1));
+    document.getElementById("dial-prev")?.addEventListener("click", () => scrollToDialIndex(Math.round(dialState.pos) - 1));
+    document.getElementById("dial-next")?.addEventListener("click", () => scrollToDialIndex(Math.round(dialState.pos) + 1));
 
-    // Populate "View all (11)" list grid
     const gFrag = document.createDocumentFragment();
     DATA.lab.forEach((item) => {
       const card = el("article", "lab-mini");
@@ -616,16 +622,19 @@
       card.append(top, bot);
       gFrag.appendChild(card);
     });
-    allGrid.replaceChildren(gFrag);
+    allGrid?.replaceChildren(gFrag);
 
     gridToggle?.addEventListener("click", () => {
-      const open = !allGrid.hidden;
-      allGrid.hidden = open;
+      if (!allSection) return;
+      const open = !allSection.hidden;
+      allSection.hidden = open;
       gridToggle.setAttribute("aria-expanded", String(!open));
       gridToggle.textContent = open ? "View all (11)" : "Hide list";
+      if (!open) allSection.scrollIntoView({ behavior: REDUCED() ? "auto" : "smooth", block: "start" });
     });
 
-    render(0);
+    window.addEventListener("resize", () => updateDialWheel(dialState.pos), { passive: true });
+    updateDialWheel(0);
   }
 
   /* ── 7. Explore 2x2 Bento Grid ── */
@@ -712,6 +721,14 @@
         const prog = Math.max(0, Math.min(1, -r.top / span));
         const litCount = REDUCED() ? words.length : Math.round(prog * words.length * 1.15);
         words.forEach((w, i) => w.classList.toggle("lit", i < litCount));
+      }
+
+      const dialSec = document.getElementById("dial");
+      if (dialSec && dialState.total > 1) {
+        const r = dialSec.getBoundingClientRect();
+        const span = Math.max(1, r.height - vh);
+        const prog = Math.max(0, Math.min(1, -r.top / span));
+        updateDialWheel(prog * (dialState.total - 1));
       }
 
       // Context-aware jumping guide bot

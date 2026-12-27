@@ -393,9 +393,7 @@ body {
   transform: scale(2.35);
   will-change: transform;
 }
-.portrait-layer {
-  position: absolute;
-  inset: 0;
+.portrait-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -404,19 +402,7 @@ body {
   pointer-events: none;
   user-select: none;
 }
-/* Complementary neck-line split: alpha_body + alpha_head === 1.0 at rest (zero seam, zero ghosting) */
-.portrait-body {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 13.8%, #000 16.4%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 13.8%, #000 16.4%, #000 100%);
-}
-.portrait-head {
-  clip-path: inset(0% 42% 82.8% 35%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 13.8%, transparent 16.4%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 13.8%, transparent 16.4%);
-  transform-origin: 46.8% 15.8%; /* exact center of neck base */
-  will-change: transform;
-}
-[data-theme="dark"] .portrait-layer {
+[data-theme="dark"] .portrait-img {
   filter: invert(0.95) contrast(1.06);
   mix-blend-mode: screen;
 }
@@ -635,31 +621,85 @@ body {
 .hw-progress { height: 3px; border-radius: 999px; background: var(--chip); overflow: hidden; }
 .hw-progress span { display: block; height: 100%; width: 25%; background: var(--ink); transition: width 0.35s var(--ease-expo); }
 
-/* 03 / Rotary Precision Tick Dial */
-.dial-cards-row {
-  display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr) minmax(0, 0.7fr); gap: 18px; align-items: stretch;
-  margin-bottom: 20px;
+/* 03 / Scroll-Rotating Circular Wheel (Lab & Tooling) */
+.dial-section {
+  position: relative;
+  min-height: 360svh;
+  padding: 0;
 }
-.dial-active-card, .dial-flank {
-  padding: 24px; border-radius: var(--radius-media);
-  border: 1px solid var(--rule); background: var(--canvas);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  transition: transform 0.4s var(--ease-expo), opacity 0.3s;
+.dial-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 68px 0 20px;
 }
-.dial-active-card { box-shadow: var(--shadow-lg); min-height: 220px; }
-.dial-flank { opacity: 0.45; transform: scale(0.94); pointer-events: none; }
-.dial-active-card h3 { margin: 6px 0; font-size: 1.4rem; letter-spacing: -0.025em; }
-.dial-active-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
-.dial-flank h4 { margin: 6px 0 0; font-size: 1rem; }
-.dial-arc-wrap { text-align: center; }
-.dial-arc { width: min(760px, 100%); height: auto; display: block; margin: 0 auto; user-select: none; }
+.dial-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  justify-content: center;
+}
+.dial-header { margin-bottom: 0; }
+.dial-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.dial-wheel-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 48svh, 390px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  padding-top: 20px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
+.dial-wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.dial-wheel-card {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: min(390px, 84vw);
+  min-height: 224px;
+  padding: 22px 24px;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--rule);
+  background: var(--canvas);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transform-origin: 50% 820px; /* wide graceful circular arc */
+  transition: opacity 0.2s linear, border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform, opacity;
+  margin-left: calc(min(390px, 84vw) / -2);
+}
+.dial-wheel-card.is-active {
+  border-color: var(--muted);
+  cursor: default;
+  z-index: 20;
+}
+.dial-wheel-card h3 { margin: 6px 0 4px; font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.15; }
+.dial-wheel-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.48; }
+.dial-arc-wrap { text-align: center; width: 100%; }
+.dial-arc { width: min(740px, 100%); height: auto; display: block; margin: 0 auto; user-select: none; }
 .dial-tick { cursor: pointer; transition: stroke 0.2s, stroke-width 0.2s; }
-.dial-arc-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.dial-arc-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+.dial-all-wrap { padding-top: 24px; padding-bottom: 72px; border-top: 0; }
+.dial-all-wrap[hidden] { display: none; }
 
 .lab-all-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
 }
-.lab-all-grid[hidden] { display: none; }
 .lab-mini {
   padding: 20px; border-radius: var(--radius-card); background: var(--canvas); border: 1px solid var(--rule);
   display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
@@ -764,14 +804,12 @@ a.link-row:hover { transform: translateX(2px); border-color: var(--muted); }
   .metal-halo, .metal-ring, .guide-orb, .orb-eye, .hw-eq i, .intro-cursor { animation: none; }
   .buddy-float, .case-card, .pin-statement .word, .bio-reveal-text .bio-word, .hw-screen img { transition: none; }
   .portrait-zoom { transform: scale(1) !important; }
-  .portrait-head { transform: none !important; }
 }
 
 @media (max-width: 1024px) {
   .case-body { grid-template-columns: minmax(0, 1fr); overflow-y: auto; align-items: start; }
   .case-visual { min-height: 200px; }
-  .dial-cards-row { grid-template-columns: minmax(0, 1fr); }
-  .dial-flank { display: none; }
+  .dial-wheel-card { transform-origin: 50% 620px; }
   .lab-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

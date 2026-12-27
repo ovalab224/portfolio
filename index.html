@@ -136,8 +136,7 @@
           <div class="bio-reveal-right">
             <div class="portrait-stage" id="portrait-stage">
               <div class="portrait-zoom" id="portrait-zoom">
-                <img class="portrait-layer portrait-body" src="assets/adarsh-portrait.jpg" alt="Full-body pencil sketch portrait of Adarsh Giri" width="682" height="1024" />
-                <img class="portrait-layer portrait-head" id="portrait-head" src="assets/adarsh-portrait.jpg" alt="" aria-hidden="true" width="682" height="1024" />
+                <img class="portrait-img" src="assets/adarsh-portrait.jpg" alt="Full-body pencil sketch portrait of Adarsh Giri" width="682" height="1024" />
               </div>
             </div>
           </div>
@@ -209,34 +208,38 @@
       </div>
     </section>
 
-    <!-- 03 / Precision Rotary Tick Dial for Lab & Tooling -->
+    <!-- 03 / Scroll-Rotating Circular Dial for Lab & Tooling -->
     <section class="wash-band dial-section" id="dial" aria-labelledby="dial-heading">
-      <div class="container-wide">
-        <div class="section-top-split">
-          <div class="section-index-row">
-            <span class="index-badge font-mono">03</span>
-            <h2 id="dial-heading" class="section-kicker"><span class="ink">Lab &amp; tooling</span> <span class="muted">— 11 focused experiments</span></h2>
+      <div class="dial-sticky">
+        <div class="container-wide dial-inner">
+          <div class="section-top-split dial-header">
+            <div class="section-index-row">
+              <span class="index-badge font-mono">03</span>
+              <h2 id="dial-heading" class="section-kicker"><span class="ink">Lab &amp; tooling</span> <span class="muted">— scroll to rotate all 11</span></h2>
+            </div>
+            <button class="pill-btn" id="dial-grid-toggle" type="button" aria-expanded="false">View all (11)</button>
           </div>
-          <button class="pill-btn" id="dial-grid-toggle" type="button" aria-expanded="false">View all (11)</button>
-        </div>
 
-        <div class="dial-stage" id="dial-stage">
-          <div class="dial-cards-row">
-            <article class="dial-flank dial-flank-prev" id="dial-prev-card" aria-hidden="true"></article>
-            <article class="dial-active-card" id="dial-active-card" aria-live="polite"></article>
-            <article class="dial-flank dial-flank-next" id="dial-next-card" aria-hidden="true"></article>
-          </div>
-          <div class="dial-arc-wrap">
-            <svg class="dial-arc" id="dial-arc" viewBox="0 0 900 180" role="group" aria-label="Rotate through lab projects"></svg>
-            <div class="dial-arc-controls">
-              <button class="circle-ctrl" id="dial-prev" type="button" aria-label="Previous lab project">←</button>
-              <span class="font-mono muted-text" id="dial-counter">01 / 11</span>
-              <button class="circle-ctrl" id="dial-next" type="button" aria-label="Next lab project">→</button>
+          <div class="dial-stage" id="dial-stage">
+            <div class="dial-wheel-viewport" id="dial-wheel-viewport">
+              <div class="dial-wheel" id="dial-wheel" role="region" aria-label="Circular lab project wheel"></div>
+            </div>
+            <div class="dial-arc-wrap">
+              <svg class="dial-arc" id="dial-arc" viewBox="0 0 900 130" role="group" aria-label="Rotate through lab projects"></svg>
+              <div class="dial-arc-controls">
+                <button class="circle-ctrl" id="dial-prev" type="button" aria-label="Previous lab project">←</button>
+                <span class="font-mono muted-text" id="dial-counter">01 / 11</span>
+                <button class="circle-ctrl" id="dial-next" type="button" aria-label="Next lab project">→</button>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="lab-all-grid" id="lab-all-grid" hidden></div>
+    <section class="wash-band dial-all-wrap" id="dial-all-section" hidden>
+      <div class="container-wide">
+        <div class="lab-all-grid" id="lab-all-grid"></div>
       </div>
     </section>
 
