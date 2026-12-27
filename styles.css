@@ -624,7 +624,7 @@ body {
 /* 03 / Scroll-Rotating Circular Wheel (Lab & Tooling) */
 .dial-section {
   position: relative;
-  min-height: 360svh;
+  min-height: calc(100svh + 3000px);
   padding: 0;
 }
 .dial-sticky {
@@ -679,7 +679,7 @@ body {
   gap: 12px;
   cursor: pointer;
   transform-origin: 50% 820px; /* wide graceful circular arc */
-  transition: opacity 0.2s linear, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   will-change: transform, opacity;
   margin-left: calc(min(390px, 84vw) / -2);
 }

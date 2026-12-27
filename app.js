@@ -498,34 +498,33 @@
     syncPlay();
   }
 
-  /* ── 6. Scroll-Rotating Circular Wheel (Lab & Tooling) ── */
-  const dialState = { pos: 0, cards: [], ticks: [], total: 0, counter: null };
+  /* ── 6. Scroll-Rotating Circular Wheel (1 scroll step = next card centered) ── */
+  const dialState = { pos: 0, cards: [], ticks: [], total: 0, counter: null, wheelLockUntil: 0, scrollSnapUntil: 0 };
 
   function updateDialWheel(pos) {
     const { total, cards, ticks, counter } = dialState;
     if (!total) return;
-    const clamped = Math.max(0, Math.min(total - 1, pos));
-    dialState.pos = clamped;
-    const activeIdx = Math.round(clamped);
+    const activeIdx = Math.max(0, Math.min(total - 1, Math.round(pos)));
+    dialState.pos = activeIdx;
     const stepDeg = window.innerWidth <= 768 ? 24 : 31;
 
     cards.forEach((card, i) => {
-      const diff = i - clamped;
+      const diff = i - activeIdx;
       const angle = diff * stepDeg;
       const absDiff = Math.abs(diff);
-      const visible = absDiff <= 2.35;
+      const visible = absDiff <= 2;
       card.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${(1 - Math.min(absDiff, 2) * 0.045).toFixed(3)})`;
-      card.style.opacity = visible ? String(Math.max(0.18, 1 - absDiff * 0.38)) : "0";
+      card.style.opacity = visible ? String(Math.max(0.24, 1 - absDiff * 0.36)) : "0";
       card.style.pointerEvents = visible ? "auto" : "none";
-      card.style.zIndex = String(Math.round(30 - absDiff * 10));
+      card.style.zIndex = String(30 - absDiff * 10);
       card.classList.toggle("is-active", i === activeIdx);
-      card.setAttribute("aria-hidden", absDiff > 1.5 ? "true" : "false");
+      card.setAttribute("aria-hidden", absDiff > 1 ? "true" : "false");
     });
 
     ticks.forEach((t, ti) => {
-      const dist = Math.abs(ti - clamped);
-      t.setAttribute("stroke", dist < 0.5 ? "var(--ink)" : "var(--faint)");
-      t.setAttribute("stroke-width", dist < 0.5 ? "6" : dist < 1.5 ? "3.5" : "2.5");
+      const dist = Math.abs(ti - activeIdx);
+      t.setAttribute("stroke", dist === 0 ? "var(--ink)" : "var(--faint)");
+      t.setAttribute("stroke-width", dist === 0 ? "6" : dist === 1 ? "3.5" : "2.5");
     });
     if (counter) {
       counter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
@@ -535,11 +534,12 @@
   function scrollToDialIndex(targetIdx) {
     const sec = document.getElementById("dial");
     const clamped = Math.max(0, Math.min(dialState.total - 1, targetIdx));
-    if (!sec || dialState.total <= 1) { updateDialWheel(clamped); return; }
+    updateDialWheel(clamped);
+    if (!sec || dialState.total <= 1) return;
     const span = Math.max(1, sec.offsetHeight - window.innerHeight);
     const top = sec.offsetTop + (clamped / (dialState.total - 1)) * span;
+    dialState.scrollSnapUntil = Date.now() + 480;
     window.scrollTo({ top, behavior: REDUCED() ? "auto" : "smooth" });
-    updateDialWheel(clamped);
   }
 
   function initDial() {
@@ -633,35 +633,52 @@
       if (!open) allSection.scrollIntoView({ behavior: REDUCED() ? "auto" : "smooth", block: "start" });
     });
 
+    // Wheel step: each mouse scroll notch inside the pinned wheel brings the exact next card to center
+    const dialSec = document.getElementById("dial");
+    dialSec?.addEventListener(
+      "wheel",
+      (e) => {
+        if (REDUCED() || Math.abs(e.deltaY) < 8) return;
+        const r = dialSec.getBoundingClientRect();
+        const pinned = r.top <= 4 && r.bottom >= window.innerHeight - 4;
+        if (!pinned) return;
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const nextIdx = dialState.pos + dir;
+        if (nextIdx < 0 || nextIdx >= dialState.total) return; // release smoothly at ends
+        e.preventDefault();
+        const now = Date.now();
+        if (now < dialState.wheelLockUntil) return;
+        dialState.wheelLockUntil = now + 340;
+        scrollToDialIndex(nextIdx);
+      },
+      { passive: false }
+    );
+
     window.addEventListener("resize", () => updateDialWheel(dialState.pos), { passive: true });
     updateDialWheel(0);
   }
 
-  /* ── 7. Explore 2x2 Bento Grid ── */
+  /* ── 7. Explore 2-Card Grid (Core Stack & Standards + Public Links) ── */
   function initExplore() {
     const grid = document.getElementById("explore-grid");
     if (!grid) return;
 
     const c1 = el("article", "explore-card");
-    c1.append(el("h3", "", "Core Stack"), el("p", "explore-sub", "Tools actively used across repositories and prototypes."));
+    c1.append(
+      el("h3", "", "Core Stack & Standards"),
+      el("p", "explore-sub", "Tools actively used across repos, plus how systems are built and verified.")
+    );
     const chips = el("div", "chip-row");
     DATA.stackChips.forEach((s) => chips.appendChild(el("span", "chip", s)));
-    c1.appendChild(chips);
-
-    const c2 = el("article", "explore-card");
-    c2.append(el("h3", "", "Phases & Roadmap"), el("p", "explore-sub", "How the work connects toward the long-term dream."));
-    const pl = el("ul", "explore-list");
-    DATA.phasesList.forEach((p) => pl.appendChild(el("li", "", p)));
-    c2.appendChild(pl);
-
-    const c3 = el("article", "explore-card");
-    c3.append(el("h3", "", "Learning & Standards"), el("p", "explore-sub", "How systems are designed, tested, and documented."));
     const ll = el("ul", "explore-list");
     DATA.learningList.forEach((l) => ll.appendChild(el("li", "", l)));
-    c3.appendChild(ll);
+    c1.append(chips, ll);
 
-    const c4 = el("article", "explore-card");
-    c4.append(el("h3", "", "Public Links"), el("p", "explore-sub", "Verified public URLs only — zero private contact exposure."));
+    const c2 = el("article", "explore-card");
+    c2.append(
+      el("h3", "", "Public Links"),
+      el("p", "explore-sub", "Verified public URLs only — zero private contact exposure.")
+    );
     const rows = el("div", "link-rows");
     DATA.links.forEach((lk) => {
       const node = lk.url ? extLink("", lk.url, "link-row") : el("div", "link-row link-row-static");
@@ -670,9 +687,9 @@
       node.appendChild(el("span", "font-mono muted", lk.sub));
       rows.appendChild(node);
     });
-    c4.appendChild(rows);
+    c2.appendChild(rows);
 
-    grid.replaceChildren(c1, c2, c3, c4);
+    grid.replaceChildren(c1, c2);
   }
 
   /* ── 8. Scroll Scrub: Bio+Zoom-Out Sketch + Case Stack + Pinned Statement + Sticky Guide ── */
@@ -724,11 +741,12 @@
       }
 
       const dialSec = document.getElementById("dial");
-      if (dialSec && dialState.total > 1) {
+      if (dialSec && dialState.total > 1 && Date.now() > dialState.scrollSnapUntil) {
         const r = dialSec.getBoundingClientRect();
         const span = Math.max(1, r.height - vh);
         const prog = Math.max(0, Math.min(1, -r.top / span));
-        updateDialWheel(prog * (dialState.total - 1));
+        const snapped = Math.round(prog * (dialState.total - 1));
+        if (snapped !== dialState.pos) updateDialWheel(snapped);
       }
 
       // Context-aware jumping guide bot

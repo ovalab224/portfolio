@@ -47,7 +47,7 @@
       statement: "Build first, verify under real constraints, keep every claim honest.",
       reel: "Four actual InCoder screens: editor, workspace, build config, and live compile.",
       dial: "Rotate the dial or tap ticks to inspect 11 focused experiments.",
-      explore: "Stack, phase roadmap, standards, and verified public links only.",
+      explore: "Core stack, engineering standards, and verified public links.",
     },
 
     statementWords: [
@@ -390,14 +390,6 @@
       "OpenCV", "MediaPipe", "YOLOv8n", "faster-whisper", "Vosk / Piper / Kokoro", "MCP", "Qiskit",
     ],
 
-    phasesList: [
-      "Phase 01 · Assistant Lineage — Jarvis → Atlas → Friday",
-      "Phase 02 · Cloud Tooling — InCoder, OvaLab SSO, TraceX",
-      "Phase 03 · Models & Memory — Developmental AI, Devil-250M (paused), EVA (waiting)",
-      "Phase 04 · Vision & Control — Face Brightener, SafeSense, GestureOS",
-      "Roadmap · NDA",
-    ],
-
     learningList: [
       "Learns by building real systems under hardware, RAM, and cost limits.",
       "Prefers worked examples, step-by-step breakdowns, tables, and cheat sheets.",
@@ -411,7 +403,7 @@
       { label: "TraceX", sub: "trace224.vercel.app", url: "https://trace224.vercel.app" },
       { label: "Friday (Download)", sub: "friday-for-all", url: "https://github.com/ovalab224/friday-for-all" },
       { label: "Skills-for-all", sub: "39 agent skills", url: "https://github.com/ovalab224/skills-for-all" },
-      { label: "Hugging Face", sub: "Ovalab (org)", url: null },
+      { label: "Hugging Face", sub: "huggingface.co/Ovalab", url: "https://huggingface.co/Ovalab" },
     ],
   };
 

@@ -36,7 +36,7 @@ Personal portfolio repository for **Adarsh Giri**, student developer and founder
 
 - **Portfolio:** [adarsh224.vercel.app](https://adarsh224.vercel.app)
 - **GitHub:** [github.com/ovalab224](https://github.com/ovalab224)
-- **Hugging Face:** `Ovalab`
+- **Hugging Face:** [huggingface.co/Ovalab](https://huggingface.co/Ovalab)
 - **InCoder:** [incoder.in](https://incoder.in)
 - **OvaLab:** [ovalab.vercel.app](https://ovalab.vercel.app)
 - **TraceX:** [trace224.vercel.app](https://trace224.vercel.app)
