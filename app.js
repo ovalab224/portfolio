@@ -6,7 +6,10 @@
   const THEME_KEY = "ag_portfolio_theme_v2";
   const REDUCED = () =>
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DOT_CLASS = { active: "dot-active", wip: "dot-wip", proto: "dot-proto", paused: "dot-paused" };
+  function statusChip(label, tone) {
+    const safeTone = ["active", "wip", "proto", "paused"].includes(tone) ? tone : "paused";
+    return el("span", `status-chip tone-${safeTone}`, label);
+  }
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -33,13 +36,6 @@
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     return a;
-  }
-
-  function statusChip(label, tone) {
-    const chip = el("span", "status-chip");
-    chip.appendChild(el("span", `status-dot ${DOT_CLASS[tone] || "dot-paused"}`));
-    chip.appendChild(document.createTextNode(label));
-    return chip;
   }
 
   function toast(msg) {
@@ -561,7 +557,8 @@
       const top = el("div");
       top.appendChild(statusChip(item.status, item.tone));
       top.appendChild(el("h3", "", item.name));
-      top.appendChild(el("p", "", item.desc));
+      top.appendChild(el("p", "", item.summary));
+      if (item.detail) top.appendChild(el("div", "dial-detail", item.detail));
       const bot = el("div", "case-actions");
       bot.appendChild(el("span", "chip", item.tech));
       if (item.url) {
@@ -612,7 +609,8 @@
       const top = el("div");
       top.appendChild(statusChip(item.status, item.tone));
       top.appendChild(el("h4", "", item.name));
-      top.appendChild(el("p", "", item.desc));
+      top.appendChild(el("p", "", item.summary));
+      if (item.detail) top.appendChild(el("div", "dial-detail", item.detail));
       const bot = el("div", "case-actions");
       bot.appendChild(el("span", "chip", item.tech));
       if (item.url) {
@@ -629,7 +627,7 @@
       const open = !allSection.hidden;
       allSection.hidden = open;
       gridToggle.setAttribute("aria-expanded", String(!open));
-      gridToggle.textContent = open ? "View all (11)" : "Hide list";
+      gridToggle.textContent = open ? `View all (${total})` : "Hide list";
       if (!open) allSection.scrollIntoView({ behavior: REDUCED() ? "auto" : "smooth", block: "start" });
     });
 
@@ -658,21 +656,25 @@
     updateDialWheel(0);
   }
 
-  /* ── 7. Explore 2-Card Grid (Core Stack & Standards + Public Links) ── */
+  /* ── 7. Explore 2-Card Grid (Core Stack + Learning & Standards, and Public Links) ── */
   function initExplore() {
     const grid = document.getElementById("explore-grid");
     if (!grid) return;
 
     const c1 = el("article", "explore-card");
     c1.append(
-      el("h3", "", "Core Stack & Standards"),
-      el("p", "explore-sub", "Tools actively used across repos, plus how systems are built and verified.")
+      el("h3", "", "Core Stack"),
+      el("p", "explore-sub", "Tools actively used across repositories and prototypes.")
     );
     const chips = el("div", "chip-row");
     DATA.stackChips.forEach((s) => chips.appendChild(el("span", "chip", s)));
+
+    const sub = el("div", "explore-divider");
+    sub.append(el("h3", "", "Learning & Standards"));
     const ll = el("ul", "explore-list");
     DATA.learningList.forEach((l) => ll.appendChild(el("li", "", l)));
-    c1.append(chips, ll);
+    sub.appendChild(ll);
+    c1.append(chips, sub);
 
     const c2 = el("article", "explore-card");
     c2.append(

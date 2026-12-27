@@ -474,15 +474,23 @@ body {
 .case-tab-left { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-tab-num { color: var(--muted); flex-shrink: 0; }
 .status-chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; flex-shrink: 0;
-  border-radius: 999px; background: var(--canvas); border: 1px solid var(--rule);
-  font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink);
+  display: inline-flex; align-items: center; padding: 3px 10px; flex-shrink: 0;
+  border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--canvas);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 6px -1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--ink);
 }
-.status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.dot-active { background: var(--st-active); }
-.dot-wip { background: var(--st-wip); }
-.dot-proto { background: var(--st-proto); }
-.dot-paused { background: var(--st-paused); }
+.status-chip.tone-active { background: #f2fbf5; border-color: rgba(22, 163, 74, 0.24); color: #166534; }
+.status-chip.tone-wip { background: #f0f9ff; border-color: rgba(2, 132, 199, 0.24); color: #075985; }
+.status-chip.tone-proto { background: #fffbeb; border-color: rgba(217, 119, 6, 0.26); color: #92400e; }
+.status-chip.tone-paused { background: #f4f4f5; border-color: rgba(113, 113, 122, 0.24); color: #3f3f46; }
+[data-theme="dark"] .status-chip {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .status-chip.tone-active { background: rgba(22, 163, 74, 0.16); border-color: rgba(74, 222, 128, 0.28); color: #86efac; }
+[data-theme="dark"] .status-chip.tone-wip { background: rgba(2, 132, 199, 0.16); border-color: rgba(56, 189, 248, 0.28); color: #7dd3fc; }
+[data-theme="dark"] .status-chip.tone-proto { background: rgba(217, 119, 6, 0.16); border-color: rgba(251, 191, 36, 0.28); color: #fde68a; }
+[data-theme="dark"] .status-chip.tone-paused { background: rgba(113, 113, 122, 0.18); border-color: rgba(161, 161, 170, 0.24); color: #d4d4d8; }
 
 .case-body {
   flex: 1; min-height: 0;
@@ -648,14 +656,14 @@ body {
 .dial-wheel-viewport {
   position: relative;
   width: 100%;
-  height: clamp(310px, 48svh, 390px);
+  height: clamp(335px, 50svh, 420px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
   overflow: hidden;
   padding-top: 20px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
 }
 .dial-wheel {
   position: relative;
@@ -666,8 +674,8 @@ body {
   position: absolute;
   top: 8px;
   left: 50%;
-  width: min(390px, 84vw);
-  min-height: 224px;
+  width: min(410px, 86vw);
+  min-height: 256px;
   padding: 22px 24px;
   border-radius: var(--radius-media);
   border: 1px solid var(--rule);
@@ -681,15 +689,20 @@ body {
   transform-origin: 50% 820px; /* wide graceful circular arc */
   transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   will-change: transform, opacity;
-  margin-left: calc(min(390px, 84vw) / -2);
+  margin-left: calc(min(410px, 86vw) / -2);
 }
 .dial-wheel-card.is-active {
   border-color: var(--muted);
   cursor: default;
   z-index: 20;
 }
-.dial-wheel-card h3 { margin: 6px 0 4px; font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.15; }
-.dial-wheel-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.48; }
+.dial-wheel-card h3 { margin: 8px 0 6px; font-size: 1.25rem; letter-spacing: -0.025em; line-height: 1.15; }
+.dial-wheel-card p { margin: 0; color: var(--ink); font-size: 0.87rem; line-height: 1.48; }
+.dial-detail {
+  margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+  background: var(--wash); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); line-height: 1.45;
+}
 .dial-arc-wrap { text-align: center; width: 100%; }
 .dial-arc { width: min(740px, 100%); height: auto; display: block; margin: 0 auto; user-select: none; }
 .dial-tick { cursor: pointer; transition: stroke 0.2s, stroke-width 0.2s; }
@@ -719,6 +732,11 @@ body {
 .explore-card h3 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
 .explore-sub { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .explore-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink); font-size: 0.875rem; }
+.explore-divider {
+  margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.explore-divider h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
 .link-rows { display: grid; gap: 8px; }
 .link-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
