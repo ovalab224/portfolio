@@ -1,0 +1,30 @@
+# Local draft & scratch notes (keep unfiltered drafts out of the public repo)
+PROFILE_DRAFT.md
+FINAL_PROFILE_FILTERED.md
+Adarsh_Giri_Portfolio_Profile.md
+adarsh_complete_profile.md
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*adminsdk*.json
+*credentials*.json
+*secrets*.json
+token.pickle
+api.txt
+cookies.txt
+
+# Build & dependencies
+node_modules/
+dist/
+build/
+.next/
+.vite-react-ssg-temp/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*.log
