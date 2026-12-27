@@ -247,7 +247,7 @@
         summary: "Semantic video memory and search platform. Phase 1 web app, auth/OTP, onboarding, Razorpay UI, and dashboard shell are built; media pipeline is planned.",
         highlight: "Phase 1 shipped · Phase 2–5: chunked ingest → GPU → Qdrant",
         stack: ["React 18", "TypeScript", "Vite", "Supabase", "Razorpay", "Cloud Run"],
-        primaryLink: { label: "Visit TraceX ↗", url: "https://trace-lake-theta.vercel.app" },
+        primaryLink: { label: "Visit TraceX ↗", url: "https://trace224.vercel.app" },
         visual: {
           type: "timeline",
           rows: [
@@ -408,7 +408,7 @@
       { label: "GitHub", sub: "ovalab224", url: "https://github.com/ovalab224" },
       { label: "InCoder", sub: "incoder.in", url: "https://incoder.in" },
       { label: "OvaLab", sub: "ovalab.vercel.app", url: "https://ovalab.vercel.app" },
-      { label: "TraceX", sub: "trace-lake-theta.vercel.app", url: "https://trace-lake-theta.vercel.app" },
+      { label: "TraceX", sub: "trace224.vercel.app", url: "https://trace224.vercel.app" },
       { label: "Friday (Download)", sub: "friday-for-all", url: "https://github.com/ovalab224/friday-for-all" },
       { label: "Skills-for-all", sub: "39 agent skills", url: "https://github.com/ovalab224/skills-for-all" },
       { label: "Hugging Face", sub: "Ovalab (org)", url: null },

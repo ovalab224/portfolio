@@ -12,7 +12,7 @@ Personal portfolio repository for **Adarsh Giri**, student developer and founder
 | --- | --- | --- |
 | **[InCoder](https://incoder.in)** | Browser-based cloud Android IDE with Monaco, Pyodide (WASM), WebUSB ADB/`scrcpy` mirroring, and isolated Cloud Run SDK/NDK build workers | Live site |
 | **[OvaLab](https://ovalab.vercel.app)** | Unified ecosystem portal and short-lived JWT SSO bridge across OvaLab products | Active MVP |
-| **[TraceX](https://trace-lake-theta.vercel.app)** | Semantic video memory and search platform (Phase 1 shipped; media pipeline planned) | Active WIP |
+| **[TraceX](https://trace224.vercel.app)** | Semantic video memory and search platform (Phase 1 shipped; media pipeline planned) | Active WIP |
 | **Developmental AI (`neural_AI`)** | From-scratch Transformer with zero-gated growth, custom BPE, SQLite FTS5 knowledge graph, and pure-stdlib runtime | Active R&D |
 | **Devil-250M** | 250.6M-parameter causal language model pretraining pipeline (SwiGLU, RoPE, RMSNorm, 2x T4 DDP) | Paused |
 | **[Friday](https://github.com/ovalab224/friday-for-all)** | Local-first, ~4 GB RAM dual-persona desktop assistant (`Jarvis` → `Atlas` → `Friday`) with ONNX/GGUF inference, browser automation, and MCP tools | Active |
@@ -39,7 +39,7 @@ Personal portfolio repository for **Adarsh Giri**, student developer and founder
 - **Hugging Face:** `Ovalab`
 - **InCoder:** [incoder.in](https://incoder.in)
 - **OvaLab:** [ovalab.vercel.app](https://ovalab.vercel.app)
-- **TraceX:** [trace-lake-theta.vercel.app](https://trace-lake-theta.vercel.app)
+- **TraceX:** [trace224.vercel.app](https://trace224.vercel.app)
 - **Friday:** [github.com/ovalab224/friday-for-all](https://github.com/ovalab224/friday-for-all)
 - **Skills-for-all:** [github.com/ovalab224/skills-for-all](https://github.com/ovalab224/skills-for-all)
 
