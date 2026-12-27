@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <title>Adarsh Giri — OvaLab · Building Iron Man, phase by phase</title>
+  <meta name="description" content="Adarsh Giri — student developer building cloud infrastructure, Android tooling, local-first AI assistants, computer vision, and from-scratch ML under OvaLab." />
+  <meta property="og:title" content="Adarsh Giri — OvaLab" />
+  <meta property="og:description" content="One dream: building Iron Man — multiple phases to achieve it." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
+  <link rel="icon" type="image/png" href="assets/ovalab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Optional Intro Replay Overlay (never blocks first load) -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Portfolio intro" hidden>
+    <div class="intro-term">
+      <div class="intro-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="intro-line font-mono"><span class="intro-prompt">$</span> <span id="intro-typed"></span><span class="intro-cursor" aria-hidden="true">_</span></p>
+      <p class="intro-sub">One dream: building Iron Man — multiple phases to achieve it.</p>
+    </div>
+    <button class="pill-btn intro-skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <!-- Floating Top-Center Glass Pill Nav (no full-width blur over corners) -->
+  <header class="floating-nav" aria-label="Primary controls">
+    <a class="nav-pill" href="#top" aria-label="Scroll to top" title="Home">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+      </svg>
+    </a>
+    <button class="nav-pill" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+      </svg>
+      <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </svg>
+    </button>
+    <button class="nav-pill" id="menu-toggle" type="button" aria-label="Open index menu" aria-expanded="false" aria-controls="menu-overlay" title="Menu">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 8h16M4 16h16" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Full-Screen Minimal Index Menu Overlay -->
+  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="menu-inner">
+      <div class="menu-top">
+        <span class="font-mono menu-kicker">INDEX / OVALAB</span>
+        <button class="nav-pill" id="menu-close" type="button" aria-label="Close menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="menu-list" aria-label="Menu sections">
+        <a href="#top"><span class="menu-num">00</span><span class="menu-label">Overview</span></a>
+        <a href="#case-stack"><span class="menu-num">01</span><span class="menu-label">Case Stack</span></a>
+        <a href="#statement"><span class="menu-num">02</span><span class="menu-label">Philosophy</span></a>
+        <a href="#reel"><span class="menu-num">03</span><span class="menu-label">InCoder Reel</span></a>
+        <a href="#dial"><span class="menu-num">04</span><span class="menu-label">Lab Dial</span></a>
+        <a href="#explore"><span class="menu-num">05</span><span class="menu-label">Explore &amp; Links</span></a>
+      </nav>
+      <div class="menu-foot">
+        <span class="font-mono muted-text">Adarsh Giri · India</span>
+        <a class="inline-ext" href="https://github.com/ovalab224" target="_blank" rel="noopener noreferrer">github.com/ovalab224 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero (clean, no dashboard screenshot) -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <!-- Top-Left: OvaLab Logo + Exact Greeting Only -->
+        <div class="hero-tl">
+          <div class="avatar-ring avatar-logo" aria-hidden="true">
+            <img src="assets/ovalab-logo.png" alt="OvaLab logo" width="48" height="48" />
+          </div>
+          <div class="hero-id">
+            <p class="hero-greeting"><span class="ink">Hello, I'm Adarsh Giri.</span> <span class="muted">Owner Of OvaLab.</span></p>
+          </div>
+        </div>
+
+        <!-- Top-Right placeholder (keeps hero balanced; persistent bot hops here) -->
+        <div class="hero-tr" aria-hidden="true"></div>
+
+        <!-- Center Stage: Hero Statement + CTAs Only -->
+        <div class="hero-center">
+          <h1 id="hero-title" class="hero-title">
+            <span class="ink">One dream: building Iron Man</span>
+            <span class="muted"> — multiple phases to achieve it.</span>
+          </h1>
+          <div class="hero-cta-row">
+            <a class="metal-btn" href="#case-stack">
+              <span class="metal-halo" aria-hidden="true"></span>
+              <span class="metal-ring" aria-hidden="true"></span>
+              <span class="metal-core">See the work</span>
+            </a>
+            <a class="ghost-cta" href="https://incoder.in" target="_blank" rel="noopener noreferrer">Visit InCoder ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Linked Split Bio + Full-Body Ink Portrait Reveal -->
+    <section class="bio-reveal-section" id="about-reveal" aria-label="Bio and portrait">
+      <div class="bio-reveal-sticky">
+        <div class="container-wide bio-reveal-grid">
+          <div class="bio-reveal-left">
+            <div class="section-index-row">
+              <span class="index-badge font-mono">00</span>
+              <span class="section-kicker"><span class="ink">About</span> <span class="muted">— scroll to reveal</span></span>
+            </div>
+            <p class="bio-reveal-text" id="hero-bio"></p>
+            <div class="bio-progress-row" aria-hidden="true">
+              <div class="bio-progress-track"><span id="bio-progress-bar"></span></div>
+              <span class="font-mono bio-progress-pct" id="bio-progress-pct">0%</span>
+            </div>
+            <dl class="bio-stats" id="hero-stats" aria-label="Verified engineering stats"></dl>
+          </div>
+
+          <div class="bio-reveal-right">
+            <div class="portrait-stage" id="portrait-stage">
+              <div class="portrait-zoom" id="portrait-zoom">
+                <img class="portrait-layer portrait-body" src="assets/adarsh-portrait.jpg" alt="Full-body pencil sketch portrait of Adarsh Giri" width="682" height="1024" />
+                <img class="portrait-layer portrait-head" id="portrait-head" src="assets/adarsh-portrait.jpg" alt="" aria-hidden="true" width="682" height="1024" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / 3D Case Stack Scroll (inspired by kedhareswer/case-stack-scroll) -->
+    <section class="stack-section" id="case-stack" aria-labelledby="stack-heading">
+      <div class="stack-sticky">
+        <div class="container-wide stack-header">
+          <div class="section-index-row">
+            <span class="index-badge font-mono">01</span>
+            <h2 id="stack-heading" class="section-kicker"><span class="ink">Selected work</span> <span class="muted">— pull any folder forward</span></h2>
+          </div>
+          <div class="stack-controls">
+            <span class="font-mono stack-counter" id="stack-counter">01 / 07</span>
+            <button class="circle-ctrl" id="stack-prev" type="button" aria-label="Previous project card">←</button>
+            <button class="circle-ctrl" id="stack-next" type="button" aria-label="Next project card">→</button>
+          </div>
+        </div>
+
+        <div class="case-drawer" id="case-drawer" role="region" aria-label="3D stacked project cards"></div>
+      </div>
+    </section>
+
+    <!-- Pinned Two-Tone Editorial Statement (adamperlis.com signature) -->
+    <section class="pin-section" id="statement" aria-label="Engineering philosophy">
+      <div class="pin-sticky">
+        <p class="pin-statement" id="pin-statement"></p>
+        <div class="pin-meta">
+          <span class="lilac-pill" id="pin-academic-pill">Class 10th · PCM, English &amp; CS · Roadmap: NDA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / InCoder Hardware Showcase Reel (warm wash band) -->
+    <section class="wash-band reel-section" id="reel" aria-labelledby="reel-heading">
+      <div class="container-wide">
+        <div class="section-index-row">
+          <span class="index-badge font-mono">02</span>
+          <h2 id="reel-heading" class="section-kicker"><span class="ink">InCoder in motion</span> <span class="muted">— real captured workflows</span></h2>
+        </div>
+
+        <div class="hardware-player" role="region" aria-label="InCoder workflow reel">
+          <div class="hw-topbar">
+            <div class="hw-speaker" aria-hidden="true"></div>
+            <div class="hw-readout">
+              <span class="hw-rec" aria-hidden="true"></span>
+              <span class="font-mono hw-label" id="reel-counter">01 / 04</span>
+              <div class="hw-eq" id="reel-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="hw-btns">
+              <button class="hw-btn" id="reel-prev" type="button" aria-label="Previous frame">←</button>
+              <button class="hw-btn" id="reel-play" type="button" aria-label="Pause slideshow">Pause</button>
+              <button class="hw-btn" id="reel-next" type="button" aria-label="Next frame">→</button>
+            </div>
+          </div>
+          <div class="hw-screen" id="reel-screen"></div>
+          <div class="hw-caption">
+            <div>
+              <strong id="reel-title"></strong>
+              <p id="reel-desc" class="muted"></p>
+            </div>
+            <a class="ghost-cta" href="https://incoder.in" target="_blank" rel="noopener noreferrer">incoder.in ↗</a>
+          </div>
+          <div class="hw-progress"><span id="reel-bar"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Precision Rotary Tick Dial for Lab & Tooling -->
+    <section class="wash-band dial-section" id="dial" aria-labelledby="dial-heading">
+      <div class="container-wide">
+        <div class="section-top-split">
+          <div class="section-index-row">
+            <span class="index-badge font-mono">03</span>
+            <h2 id="dial-heading" class="section-kicker"><span class="ink">Lab &amp; tooling</span> <span class="muted">— 11 focused experiments</span></h2>
+          </div>
+          <button class="pill-btn" id="dial-grid-toggle" type="button" aria-expanded="false">View all (11)</button>
+        </div>
+
+        <div class="dial-stage" id="dial-stage">
+          <div class="dial-cards-row">
+            <article class="dial-flank dial-flank-prev" id="dial-prev-card" aria-hidden="true"></article>
+            <article class="dial-active-card" id="dial-active-card" aria-live="polite"></article>
+            <article class="dial-flank dial-flank-next" id="dial-next-card" aria-hidden="true"></article>
+          </div>
+          <div class="dial-arc-wrap">
+            <svg class="dial-arc" id="dial-arc" viewBox="0 0 900 180" role="group" aria-label="Rotate through lab projects"></svg>
+            <div class="dial-arc-controls">
+              <button class="circle-ctrl" id="dial-prev" type="button" aria-label="Previous lab project">←</button>
+              <span class="font-mono muted-text" id="dial-counter">01 / 11</span>
+              <button class="circle-ctrl" id="dial-next" type="button" aria-label="Next lab project">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-all-grid" id="lab-all-grid" hidden></div>
+      </div>
+    </section>
+
+    <!-- 04 / Explore 2x2 Bento Grid -->
+    <section class="canvas-band explore-section" id="explore" aria-labelledby="explore-heading">
+      <div class="container-wide">
+        <div class="section-index-row">
+          <span class="index-badge font-mono">04</span>
+          <h2 id="explore-heading" class="section-kicker"><span class="ink">Explore</span> <span class="muted">— stack, phases, principles &amp; links</span></h2>
+        </div>
+
+        <div class="explore-grid" id="explore-grid"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <section class="closing-band" aria-label="Closing call to action">
+      <div class="container-wide closing-inner">
+        <div>
+          <p class="closing-title"><span class="ink">Let's keep building.</span> <span class="muted">One phase at a time.</span></p>
+          <p class="closing-sub">Open source repos and live demos only — zero secrets, zero fake metrics.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="metal-btn" href="https://incoder.in" target="_blank" rel="noopener noreferrer">
+            <span class="metal-halo" aria-hidden="true"></span>
+            <span class="metal-ring" aria-hidden="true"></span>
+            <span class="metal-core">Visit InCoder ↗</span>
+          </a>
+          <a class="ghost-cta" href="https://github.com/ovalab224/friday-for-all" target="_blank" rel="noopener noreferrer">Download Friday ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide footer-inner">
+      <p>© <span id="copyright-year">2026</span> Adarsh Giri · OvaLab</p>
+      <p class="font-mono muted-text">India · Built with vanilla HTML, CSS &amp; JS</p>
+      <button class="replay-btn font-mono" id="replay-intro" type="button"><span class="prompt-dim">$</span> npx start @ovalab224</button>
+    </div>
+  </footer>
+
+  <!-- Persistent Jumping Guide Bot (adamperlis.com Buddy style) -->
+  <aside class="buddy-float" id="buddy-float" data-seat="top" aria-label="Interactive guide companion">
+    <div class="buddy-bubble" id="buddy-bubble">
+      <p class="guide-line" id="guide-speech" aria-live="polite"></p>
+      <button class="guide-mute font-mono" id="guide-toggle" type="button">Pause guide</button>
+    </div>
+    <button class="guide-orb" id="guide-orb" type="button" aria-label="Hop guide bot and show next tip" title="Click to hop!">
+      <svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
+        <defs>
+          <radialGradient id="orbGrad" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="48%" stop-color="#d4d4d0" />
+            <stop offset="85%" stop-color="#52524f" />
+            <stop offset="100%" stop-color="#222220" />
+          </radialGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="url(#orbGrad)" stroke="rgba(0,0,0,0.12)" stroke-width="1" />
+        <g id="orb-eyes">
+          <rect class="orb-eye" x="27" y="34" width="6" height="12" rx="3" fill="#161615" />
+          <rect class="orb-eye" x="47" y="34" width="6" height="12" rx="3" fill="#161615" />
+        </g>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Native Case-Study Drawer / Modal -->
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="dialog-badges" id="dialog-badges"></div>
+        <h2 id="dialog-title" class="dialog-title"></h2>
+        <p id="dialog-subtitle" class="dialog-subtitle"></p>
+      </div>
+      <button class="circle-ctrl" id="dialog-close" type="button" aria-label="Close case study">×</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+    <div class="dialog-footer" id="dialog-footer"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
