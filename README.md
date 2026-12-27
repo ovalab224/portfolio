@@ -4,7 +4,7 @@
 
 Personal portfolio repository for **Adarsh Giri**, student developer and founder of **OvaLab** in India — building practical software across cloud infrastructure, Android tooling, local-first AI assistants, computer vision, and from-scratch machine learning.
 
-**Status:** In progress — finalizing project details before building and deploying the portfolio site.
+**Live:** [adarsh224.vercel.app](https://adarsh224.vercel.app) *(also reachable via [adarshgiri.vercel.app](https://adarshgiri.vercel.app))*
 
 ## Selected Work
 
@@ -30,11 +30,11 @@ Personal portfolio repository for **Adarsh Giri**, student developer and founder
 
 ## Roadmap
 
-- Portfolio website build & deployment
 - NDA
 
 ## Links
 
+- **Portfolio:** [adarsh224.vercel.app](https://adarsh224.vercel.app)
 - **GitHub:** [github.com/ovalab224](https://github.com/ovalab224)
 - **Hugging Face:** `Ovalab`
 - **InCoder:** [incoder.in](https://incoder.in)
